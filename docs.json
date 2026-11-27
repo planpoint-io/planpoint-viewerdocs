@@ -130,6 +130,27 @@
                 ]
               },
               {
+                "group": "Portal",
+                "pages": [
+                  "api-documentation/portal/overview",
+                  "api-documentation/portal/authentication",
+                  "api-documentation/portal/buyer-data",
+                  "api-documentation/portal/management"
+                ]
+              },
+              {
+                "group": "Payments",
+                "pages": [
+                  "api-documentation/payments/overview",
+                  "api-documentation/payments/checkout",
+                  "api-documentation/payments/holds",
+                  "api-documentation/payments/connections",
+                  "api-documentation/payments/crf",
+                  "api-documentation/payments/transactions",
+                  "api-documentation/payments/webhooks"
+                ]
+              },
+              {
                 "group": "Webhooks",
                 "pages": [
                   "api-documentation/webhooks"

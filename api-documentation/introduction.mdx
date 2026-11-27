@@ -21,9 +21,14 @@ If you would like to test our API with demo projects in a sandbox account, pleas
 
 The Planpoint API features endpoints for every common item of the Planpoint Viewer. This includes projects, groups, enterprises and units. Each of these items have dedicated endpoints that can be consumed by third party applications.
 
+The API reference also covers:
+
+- [Portal](/api-documentation/portal/overview): buyer signup/login, profiles, favorites, reservation links, activity, and customer-dashboard reporting.
+- [Payments](/api-documentation/payments/overview): merchant connections, unit checkout, temporary holds, appointment deposits, transactions, and provider callbacks.
+
 ## Authorization
 
-Planpoint API authorizes requests with a valid bearer token. A bearer token is an authorization token that must be included in the header of every request made to Planpoint API.
+Protected customer-dashboard endpoints use a valid bearer token in the `Authorization` header. Portal buyer endpoints use a separate Portal token; the two identities are not interchangeable. Some Viewer and checkout endpoints are public, while payment callbacks use provider signatures. Follow the authentication requirements on each endpoint rather than sending a dashboard token to every API.
 
 ## Response Status Codes
 

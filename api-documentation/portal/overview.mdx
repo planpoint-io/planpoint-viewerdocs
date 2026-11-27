@@ -1,0 +1,68 @@
+---
+title: "Portal API"
+description: "Buyer authentication, profiles, favorites, reservations, and customer-dashboard reporting."
+---
+
+Portal accounts belong to buyers inside a project or group Viewer. They are separate from the customer accounts used to sign in to the Planpoint dashboard.
+
+## Base URL and credentials
+
+Use `https://app.planpoint.io/api`. Send JSON with `Content-Type: application/json`, except for file uploads. Project, group, unit, reservation, and user IDs are 24-character hexadecimal strings.
+
+| Access label | Credential |
+| --- | --- |
+| Public | No Planpoint login token required. Entity configuration and validation still apply. |
+| Portal buyer | `Authorization: Bearer <PORTAL_TOKEN>` from Portal signup, login, or password reset. |
+| Customer dashboard | `Authorization: Bearer <DASHBOARD_TOKEN>` from [customer login](/api-documentation/endpoint/user/login). Resource permissions still apply. |
+
+Portal and dashboard tokens are **not interchangeable**. Do not put session tokens in query strings, logs, or shared links. Portal endpoints also accept a `token` cookie; bearer headers are recommended for integrations.
+
+For signup and login, send either `projectId` or `groupId`, not both. Portal must be enabled on that entity. A project-scoped account is not automatically an account in a different project or group.
+
+Portal tokens expire after seven days and require a live server-side session. Logout revokes that session. Use check-session with the same project or group used to log in.
+
+## Endpoint reference
+
+### Authentication
+
+| Method | Path | Access |
+| --- | --- | --- |
+| POST | [/portal/signup](/api-documentation/portal/authentication#sign-up) | Public |
+| POST | [/portal/login](/api-documentation/portal/authentication#log-in) | Public |
+| GET | [/portal/check-session](/api-documentation/portal/authentication#check-session) | Portal buyer |
+| POST | [/portal/logout](/api-documentation/portal/authentication#log-out) | Portal token |
+| POST | [/portal/forgot-password](/api-documentation/portal/authentication#request-a-password-reset) | Public |
+| POST | [/portal/reset-password](/api-documentation/portal/authentication#reset-password) | Reset token |
+
+### Buyer data
+
+| Method | Path | Access |
+| --- | --- | --- |
+| GET | [/portal/user](/api-documentation/portal/buyer-data#get-current-buyer) | Portal buyer |
+| DELETE | [/portal/user](/api-documentation/portal/buyer-data#delete-current-buyer) | Portal buyer |
+| PUT | [/portal/profile](/api-documentation/portal/buyer-data#update-profile) | Portal buyer |
+| GET | [/portal/favorite-unit](/api-documentation/portal/buyer-data#list-favorites) | Portal buyer |
+| POST | [/portal/favorite-unit](/api-documentation/portal/buyer-data#update-favorites) | Portal buyer |
+| GET | [/portal/reservations](/api-documentation/portal/buyer-data#list-reservations) | Portal buyer |
+| POST | [/portal/reservations](/api-documentation/portal/buyer-data#update-reservation-links) | Portal buyer |
+
+### Reporting and uploads
+
+| Method | Path | Access |
+| --- | --- | --- |
+| GET | [/portal/users](/api-documentation/portal/management#list-portal-users) | Customer dashboard |
+| GET | [/portal/events](/api-documentation/portal/management#list-portal-events) | Customer dashboard |
+| POST | [/portal/events](/api-documentation/portal/management#record-a-portal-event) | Portal buyer |
+| POST | [/portal/upload](/api-documentation/portal/management#upload-a-file) | Customer dashboard |
+
+## Errors and safe testing
+
+Most Portal errors use `{ "message": "..." }`; uploads also use `error`. Check the HTTP status before reading the success payload. Common statuses are `400` for invalid input, `401` for authentication failure, `403` for denied access, `404` for a missing or inaccessible record, `405` for an unsupported method, and `500` for a server failure. Endpoint-specific exceptions are listed in the reference.
+
+Rate-limited requests return `429`. When present, respect the `Retry-After` header in seconds. Do not assume a fixed global request allowance.
+
+<Warning>
+  The examples use synthetic IDs and contact details, not a provisioned sandbox. Signup, profile updates, uploads, events, and password-reset requests have real side effects. Arrange a test project with support before running them.
+</Warning>
+
+A favorite or Portal event is not a payment. Adding a reservation link does not create a reservation, charge a buyer, or reserve inventory. See the [Payments API](/api-documentation/payments/overview) for those workflows.
