@@ -1,0 +1,129 @@
+---
+title: "Custom unit attributes"
+description: "Create project-wide attributes, upload SVG icons, and enter a different value for each unit."
+---
+
+Custom attributes add information that is not covered by the standard unit fields. For example, you can show a meeting room's guest capacity, seating arrangements, ceiling height, daylight, or flooring.
+
+There are **two parts to configure**:
+
+| Where | What you configure | Example |
+| --- | --- | --- |
+| **Settings > Customization > Custom attributes** | The attribute name and its shared icon for this project | `Max Guests` and a people icon |
+| **Content > Units > Edit unit info** | The value for an individual unit | `40 guests` for Meeting Room A, `80 guests` for Meeting Room B |
+
+Creating an attribute makes the field available to the project's units. It does **not** fill in their values. Upload the icon once at project level; you do not need to upload it separately for every unit.
+
+## Before you start
+
+- Open the correct project with an account that can edit it.
+- Create your units first if you have not already done so. See [Units](/units).
+- Decide on a distinct, consistent name for each attribute.
+- Prepare the values for each unit and, optionally, one SVG icon per attribute. You can add icons later.
+
+## Create the attributes
+
+<Steps>
+  <Step title="Open the custom attributes editor">
+    Open your project and go to **Settings > Customization**.
+
+    In **Unit Display Fields**, find **Custom attributes** and click **Click to edit**. This opens **Update custom attributes**.
+  </Step>
+  <Step title="Add an attribute">
+    Click **+ New attribute** and enter its name in **Attribute**, such as `Max Guests`.
+
+    Repeat for each field you need. For a meeting venue, you might add `Round Tables`, `U-Shape`, `Boardroom`, `Classroom`, `Theatre`, `Cocktail`, `Daylight`, `Dimensions`, `Ceiling Height`, and `Flooring`.
+
+    Use the standard **Area** field for the unit's area rather than creating a duplicate custom attribute.
+  </Step>
+  <Step title="Save the project fields">
+    Click **Save Changes**. Wait for the save to finish, then reopen the editor or reload the page to confirm the attributes are still listed.
+
+    You can save the attributes without icons and continue entering unit values.
+  </Step>
+</Steps>
+
+## Upload or replace SVG icons
+
+1. Go to **Settings > Customization > Custom attributes > Click to edit**.
+2. Find the attribute you want to illustrate.
+3. Under **Icon**, click **Upload** and select its SVG file. If an icon already exists, click **Replace** instead.
+4. Wait for the icon preview to appear.
+5. Repeat for the other attributes, then click **Save Changes**.
+6. Reopen the editor after reloading to confirm the icons were saved.
+
+<Note>
+  Uploading the file and saving the attribute configuration are separate steps. Always click **Save Changes** after uploading or replacing icons.
+</Note>
+
+Use simple, readable icons: they appear at a small size beside unit values. Replacing an icon here updates the shared definition used by the project's units; their values do not need to be re-entered.
+
+## Associate values with units
+
+<Steps>
+  <Step title="Open a unit">
+    Go to **Content > Units**, find the unit on its floor, and click its **Edit unit info** action.
+  </Step>
+  <Step title="Enter the values">
+    Scroll through the editor to the custom fields. Each saved project attribute appears under the name you entered.
+
+    Click the value beside an attribute, enter the unit's value, then click outside the field to save it. For example:
+
+    | Attribute | Meeting Room A | Meeting Room B |
+    | --- | --- | --- |
+    | Max Guests | 40 guests | 80 guests |
+    | Theatre | 40 theatre | 70 theatre |
+    | Daylight | Yes | No |
+    | Ceiling Height | 3 m | 4 m |
+    | Flooring | Wood | Carpet |
+
+    These are text fields, so include a measurement unit where it helps, such as `3 m` rather than just `3`. Use `0` only when zero is the correct value, not when the information is unknown.
+  </Step>
+  <Step title="Repeat and verify">
+    Wait for each save to finish before moving on. Repeat for the remaining attributes and units.
+
+    Reload the page and reopen a unit to verify its values persisted. If you just created the project attributes and they are missing from the unit editor, reload the content page first.
+  </Step>
+</Steps>
+
+<Tip>
+  There is no separate assignment picker: entering a value in a unit's matching field associates that attribute with the unit. Leave the value blank when it does not apply.
+</Tip>
+
+## Check the visitor view
+
+Open your project's viewer link from **Settings > Style & Embed**, then open a unit with saved custom values.
+
+Custom attributes with values appear in the unit details, with their project-level icons when provided. Blank values and the literal value `N/A` are not displayed. An icon is optional, but an attribute with no unit value will not appear just because it has an icon.
+
+The detail display uses the **value and icon**, so do not rely on the attribute name always appearing as a visible caption. Use understandable values, especially before your icons are uploaded. The exact layout depends on your viewer style.
+
+## Change or remove attributes
+
+- **Change a unit's value:** return to **Content > Units > Edit unit info**, edit the matching field, and click outside it to save.
+- **Hide an attribute on one unit:** clear that unit's value and save. Other units are unaffected.
+- **Replace an icon:** use the project-level editor and click **Save Changes** afterward.
+- **Remove a project attribute:** use the **Remove** control on its card in **Update custom attributes**, then click **Save Changes**. It will no longer be offered as a project field or displayed in unit details. This is not a procedure for erasing previously stored unit values.
+
+<Warning>
+  Attribute names connect the project definition to unit values. Renaming a populated attribute does not migrate the values stored under its old name. To change a name safely, add the new attribute, enter and verify the values on the relevant units, and only then remove the old definition. Keep names unique.
+</Warning>
+
+## CSV imports and existing descriptions
+
+The standard unit CSV importer does not map arbitrary spreadsheet columns to custom attributes. A column such as `Max Guests` is not associated with the project field simply because the names match.
+
+After importing the standard unit fields, create your custom attributes and enter their values through **Edit unit info**. Information written in a unit description remains description text; it does not automatically populate custom fields. For a large list, contact support to discuss a scoped data import rather than assuming unmapped columns were saved.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| The custom fields are missing from the unit editor | Confirm you saved the definitions in the same project, reload **Content > Units**, and open **Edit unit info** for the unit itself, not a variant. |
+| An attribute is missing from the visitor view | Confirm both the project definition and the unit value exist. Check for a blank value, `N/A`, or a renamed definition. Reload the viewer. |
+| The value appears without its icon | Reopen the project attribute editor, check the icon preview, and click **Save Changes** after uploading. |
+| Only some units show the attribute | Values are saved per unit. Check each unit's matching field. |
+| A name change made values disappear | The old values were associated with the previous name. Follow the rename procedure above rather than assuming they were migrated. |
+| Spreadsheet columns were not imported | Check the importer's mapping screen. Unmapped custom columns need a separate custom-attribute setup and value entry. |
+
+Related guides: [Settings](/settings), [Units](/units), and [Style & Embed](/preview-embed).
