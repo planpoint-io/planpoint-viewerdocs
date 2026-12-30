@@ -49,7 +49,7 @@
                   "enterprise-new",
                   "enterprise-map-embed",
                   "360",
-                  "360-tours",
+                  "virtual-tours",
                   "spotlight",
                   "custom-css",
                   "homes-land",
@@ -219,5 +219,11 @@
       "linkedin": "https://www.linkedin.com/company/68575632/",
       "github": "https://github.com/"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/360-tours",
+      "destination": "/virtual-tours"
+    }
+  ]
 }
