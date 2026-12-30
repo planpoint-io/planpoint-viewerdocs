@@ -1,0 +1,78 @@
+---
+title: "Event rooms"
+description: "Turn your units into bookable event spaces with seating capacities, a room finder, shareable proposals and quotation requests."
+---
+
+**Event rooms** are for venues, hotels and campuses that rent out meeting or event spaces. Each room gets seating capacities and room details. Visitors filter rooms by guest count and setup, pick the ones they like, then request a quotation or share a proposal link.
+
+## Before you begin
+
+Event rooms only appear to visitors when all of these are true:
+
+- the project's **Area Unit** is **m²** (**Settings → Style & Embed → Style**)
+- Portal is turned off for the project
+- your rooms are added as units under **Content → Floors**
+
+<Note>
+  The event room finder, filters and quotation form are shown in **English** or **German**, following the viewer's language.
+</Note>
+
+## Turn on event rooms
+
+Go to **Settings → Customization → Engagement Features** and turn on **Event rooms**.
+
+## Add room details
+
+1. Go to **Content → Units** and click **Edit unit info** on a room.
+2. Scroll to the **Event room** section.
+3. Fill in what you know:
+   - a **capacity** for each seating layout you offer: **Round tables**, **U-shape**, **Boardroom**, **Classroom**, **Theatre** and **Cocktail reception**
+   - **Daylight**
+   - **Flooring**: carpet, wood, or carpet and wood
+   - **Ceiling height (m)**: the lowest ceiling height in the room
+
+Each value saves on its own. Leave a field empty when it's unknown or when the room doesn't offer that layout.
+
+## What visitors see
+
+### Find your space
+
+The viewer's filters get an **Event spaces** section. Visitors can filter by **Guests**, **Seating layout**, **Natural daylight**, **Flooring** and **Minimum ceiling height (m)**. If a visitor picks a seating layout, a room only matches when its capacity for that layout covers the guest count.
+
+### Select rooms
+
+Each room card gets a **Select room** button. Visitors can also click **Select rooms** to open a list of matching rooms with their capacities, details and floor plans. Changing the filters doesn't remove rooms already selected.
+
+### Request a quotation
+
+When your project's [form](/documentation/general/advanced-features/forms) is turned on, visitors can click **Request a quotation** for the selected rooms. On top of your usual form fields, it asks for:
+
+- the type of event
+- the event date and an alternative date
+- the start and end time
+- the number of guests and the seating layout
+- technical and audiovisual, catering and accommodation needs
+
+When more than one room is selected, visitors also choose whether they need the rooms at the same time or want each one quoted as an alternative.
+
+Requests arrive as leads, like any other form submission.
+
+### Share a proposal
+
+Visitors (or your sales team) can click **Create proposal link**, then **Copy link** or **Open proposal**. The link opens the viewer with only the selected rooms, so you can send a client a short list of spaces for their event.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Visitors don't see the event room filters">
+    Check that **Event rooms** is on, the **Area Unit** is **m²** and Portal is off. Until then, the **Event room** section in the unit editor shows a reminder.
+  </Accordion>
+
+  <Accordion title="A room never shows up in the results">
+    Make sure its capacity is filled in for the seating layout the visitor chose, and that the capacity is at least the number of guests.
+  </Accordion>
+
+  <Accordion title="There's no Request a quotation button">
+    The button only appears when the project's form is turned on. Visitors can still share a proposal link without it.
+  </Accordion>
+</AccordionGroup>

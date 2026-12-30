@@ -1,0 +1,86 @@
+---
+title: "360° room tours"
+description: "Build a room-to-room 360° tour from your own panoramas and show it on your units, with no third-party tour provider."
+---
+
+A **360° tour** links panoramic photos of each room so visitors can look around and walk from room to room. You build the tour in the dashboard, then assign it to one or more units. Visitors open it from the unit's **3D Visit** button.
+
+<Note>
+  This is different from the [360° project](/360) feature, which rotates around the project's exterior renderings.
+</Note>
+
+## Before you begin
+
+- Each room needs one **equirectangular panorama** with an exact **2:1** ratio (for example 8000 × 4000 px), in **JPG**, **PNG** or **WebP**. Most 360° cameras export this format.
+- A tour can have up to **50 rooms**.
+- Large panoramas are resized to 4096 px wide when you add them, so you don't need to shrink them first.
+
+## Create a tour
+
+<Steps>
+  <Step title="Open the tour library">
+    Go to **Content → Media** and open the **360° tours** tab. Click **New tour**.
+  </Step>
+
+  <Step title="Add your panoramas">
+    Enter a **Tour name**, then click **Choose images** and select your panoramas. Each image becomes a room named after its file.
+
+    The first room is where the tour starts. Use the arrows to move a room earlier or later, and **Remove** to delete it. To add more rooms later, click **Add panoramas**.
+  </Step>
+
+  <Step title="Name each room">
+    Rename each room so visitors know where they are, such as _Living room_ or _Primary bedroom_. A tour can't be saved while a room has no name.
+  </Step>
+
+  <Step title="Set the starting view">
+    Drag the panorama to the angle you want visitors to see first in that room, then click **Set starting view**.
+  </Step>
+
+  <Step title="Link rooms with hotspots">
+    Pick a room in **Destination room**, aim the center marker at the doorway or spot that leads there, then click **Add hotspot**. Repeat for every connection. To remove a link, click **Remove** next to its room name.
+  </Step>
+
+  <Step title="Preview and save">
+    Click **Preview** to walk through the tour as a visitor would. Then click **Save draft**. Drafts aren't visible to visitors until you assign them.
+  </Step>
+</Steps>
+
+## Assign a tour to units
+
+1. In **Content → Media → 360° tours**, click **Assign** on the tour.
+2. Select the units that should show it. In projects that use **Skip Floor Step**, you select spaces instead.
+3. Click **Save**.
+
+The tour is marked **Published** as soon as it's assigned to at least one unit. Each tour card shows its number of rooms and assignments.
+
+A unit can only show one tour. If you assign a tour to units that already have another one, Planpoint asks before replacing it.
+
+To unpublish a tour, open **Assign**, clear every selection and save. To delete it for good, click the trash icon on the tour card. This also removes it from every unit.
+
+## What visitors see
+
+Units with a tour get a **3D Visit** button. Visitors can:
+
+- drag to look around
+- click a hotspot, or a room in the strip at the bottom, to move to another room
+- zoom in and out, reset the view and go fullscreen
+
+<Info>
+  An assigned tour takes the place of the unit's embed code (the **Embed code** icon in **Content → Units**). The embed code isn't deleted, so it comes back if you unassign the tour. A variant with its own embed code keeps showing that embed.
+</Info>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Some of my images were rejected">
+    The panorama must be exactly twice as wide as it is tall, in JPG, PNG or WebP. Cropped or resized panoramas often lose the 2:1 ratio. Export them again from your camera or stitching software.
+  </Accordion>
+
+  <Accordion title="I can't save the tour">
+    Check that the tour and every room have a name. If you see **Tour library is full**, remove rooms or tours you no longer use. If the page says **The library changed**, someone else edited your tours, so click **Reload** before editing again.
+  </Accordion>
+
+  <Accordion title="The tour doesn't open on my unit">
+    Make sure the tour is assigned to that unit (the card should say **Published**). The tour needs WebGL, so very old browsers can't display it.
+  </Accordion>
+</AccordionGroup>
